@@ -3,14 +3,34 @@ import type { Order } from "@/types/order";
 import type { User } from "@/types/user";
 import type { Review } from "@/types/review";
 
-const IMG = (id: string, w = 600, h = 600) =>
-  `https://picsum.photos/seed/${id}/${w}/${h}`;
+const UNSPLASH = (photoId: string, w = 800, h = 800) =>
+  `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
 
 export const mockCategories: ProductCategory[] = [
-  { id: "1", name: "Sneakers", slug: "sneakers", imageUrl: IMG("cat-sneakers", 400, 300) },
-  { id: "2", name: "Running", slug: "running", imageUrl: IMG("cat-running", 400, 300) },
-  { id: "3", name: "Lifestyle", slug: "lifestyle", imageUrl: IMG("cat-lifestyle", 400, 300) },
-  { id: "4", name: "Basketball", slug: "basketball", imageUrl: IMG("cat-basketball", 400, 300) },
+  {
+    id: "1",
+    name: "Sneakers",
+    slug: "sneakers",
+    imageUrl: UNSPLASH("1715692280026-37b7ddc014d6", 800, 600),
+  },
+  {
+    id: "2",
+    name: "Running",
+    slug: "running",
+    imageUrl: UNSPLASH("1684918652908-8c5b4a154781", 800, 600),
+  },
+  {
+    id: "3",
+    name: "Lifestyle",
+    slug: "lifestyle",
+    imageUrl: UNSPLASH("1545934507-46aad1d43487", 800, 600),
+  },
+  {
+    id: "4",
+    name: "Basketball",
+    slug: "basketball",
+    imageUrl: UNSPLASH("1684918652908-8c5b4a154781", 800, 600),
+  },
 ];
 
 export const mockProducts: Product[] = [
@@ -19,7 +39,11 @@ export const mockProducts: Product[] = [
     name: "Air Max 90",
     slug: "air-max-90",
     price: 139.99,
-    imageUrls: [IMG("p1", 800, 800), IMG("p1b", 800, 800), IMG("p1c", 800, 800)],
+    imageUrls: [
+      UNSPLASH("1715692280026-37b7ddc014d6"),
+      UNSPLASH("1715692280026-37b7ddc014d6", 900, 900),
+      UNSPLASH("1715692280026-37b7ddc014d6", 1000, 1000),
+    ],
     category: "sneakers",
     brand: "Nike",
     rating: 4.8,
@@ -34,7 +58,10 @@ export const mockProducts: Product[] = [
     name: "Ultraboost 24",
     slug: "ultraboost-24",
     price: 189.99,
-    imageUrls: [IMG("p2", 800, 800), IMG("p2b", 800, 800)],
+    imageUrls: [
+      UNSPLASH("1684918652908-8c5b4a154781"),
+      UNSPLASH("1684918652908-8c5b4a154781", 1000, 1000),
+    ],
     category: "running",
     brand: "Adidas",
     rating: 4.9,
@@ -49,7 +76,7 @@ export const mockProducts: Product[] = [
     name: "Classic Leather",
     slug: "classic-leather",
     price: 89.99,
-    imageUrls: [IMG("p3", 800, 800)],
+    imageUrls: [UNSPLASH("1545934507-46aad1d43487")],
     category: "lifestyle",
     brand: "Reebok",
     rating: 4.6,
@@ -64,7 +91,10 @@ export const mockProducts: Product[] = [
     name: "Chuck 70",
     slug: "chuck-70",
     price: 95.0,
-    imageUrls: [IMG("p4", 800, 800), IMG("p4b", 800, 800)],
+    imageUrls: [
+      UNSPLASH("1545934507-46aad1d43487"),
+      UNSPLASH("1545934507-46aad1d43487", 1000, 1000),
+    ],
     category: "lifestyle",
     brand: "Converse",
     rating: 4.7,
@@ -79,7 +109,7 @@ export const mockProducts: Product[] = [
     name: "Dunk Low",
     slug: "dunk-low",
     price: 109.99,
-    imageUrls: [IMG("p5", 800, 800)],
+    imageUrls: [UNSPLASH("1715692280026-37b7ddc014d6", 900, 900)],
     category: "sneakers",
     brand: "Nike",
     rating: 4.8,
@@ -94,7 +124,7 @@ export const mockProducts: Product[] = [
     name: "Gel-Kayano 30",
     slug: "gel-kayano-30",
     price: 169.99,
-    imageUrls: [IMG("p6", 800, 800)],
+    imageUrls: [UNSPLASH("1684918652908-8c5b4a154781", 900, 900)],
     category: "running",
     brand: "ASICS",
     rating: 4.9,
@@ -109,7 +139,7 @@ export const mockProducts: Product[] = [
     name: "Retropy E5",
     slug: "retropy-e5",
     price: 119.99,
-    imageUrls: [IMG("p7", 800, 800)],
+    imageUrls: [UNSPLASH("1715692280026-37b7ddc014d6")],
     category: "lifestyle",
     brand: "Adidas",
     rating: 4.5,
@@ -124,7 +154,10 @@ export const mockProducts: Product[] = [
     name: "LeBron XXI",
     slug: "lebron-xxi",
     price: 219.99,
-    imageUrls: [IMG("p8", 800, 800), IMG("p8b", 800, 800)],
+    imageUrls: [
+      UNSPLASH("1684918652908-8c5b4a154781", 900, 900),
+      UNSPLASH("1684918652908-8c5b4a154781", 1000, 1000),
+    ],
     category: "basketball",
     brand: "Nike",
     rating: 4.9,
@@ -139,7 +172,7 @@ export const mockProducts: Product[] = [
     name: "990v6",
     slug: "990v6",
     price: 199.99,
-    imageUrls: [IMG("p9", 800, 800)],
+    imageUrls: [UNSPLASH("1545934507-46aad1d43487", 900, 900)],
     category: "lifestyle",
     brand: "New Balance",
     rating: 4.8,
@@ -154,7 +187,7 @@ export const mockProducts: Product[] = [
     name: "Hoka Clifton 10",
     slug: "hoka-clifton-10",
     price: 149.99,
-    imageUrls: [IMG("p10", 800, 800)],
+    imageUrls: [UNSPLASH("1715692280026-37b7ddc014d6", 900, 900)],
     category: "running",
     brand: "Hoka",
     rating: 4.7,

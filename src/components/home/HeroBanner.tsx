@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 const HERO_IMAGE =
-  "https://picsum.photos/seed/hero-shoes/1920/800";
+  "https://images.unsplash.com/photo-1684918652908-8c5b4a154781?auto=format&fit=crop&w=1920&h=800&q=85";
 
 export function HeroBanner() {
   return (
